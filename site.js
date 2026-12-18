@@ -78,10 +78,13 @@
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      const mobile = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+      const source = mobile ? new URL(player.dataset.mobileSrc, document.baseURI).href : link.href;
+      dialog.classList.toggle('is-portrait', mobile);
       if (!dialog.open) dialog.showModal();
-      if (!player.getAttribute('src')) {
-        player.poster = player.dataset.poster;
-        player.src = link.href;
+      if (player.src !== source) {
+        player.poster = mobile ? player.dataset.mobilePoster : player.dataset.poster;
+        player.src = source;
       }
       player.play().catch(() => {
         // The native controls remain available if playback requires a second gesture.

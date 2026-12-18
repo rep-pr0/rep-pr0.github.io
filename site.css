@@ -429,6 +429,13 @@ body:has(.repro-video-dialog[open]) { overflow: hidden; }
   background: #000;
   object-fit: contain;
 }
+.repro-video-dialog.is-portrait {
+  width: min(440px, calc(100vw - 20px), calc((100dvh - 90px) * .5625));
+}
+.repro-video-dialog.is-portrait video {
+  aspect-ratio: 9 / 16;
+  max-height: calc(100dvh - 90px);
+}
 @media (max-width: 600px) {
   .hero-signature { gap: 7px 12px; }
   .repro-video-link { font-size: 12px; padding-inline: 9px; }
