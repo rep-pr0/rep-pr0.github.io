@@ -68,3 +68,28 @@
   controls.hidden = false;
   sync();
 })();
+
+(() => {
+  const dialog = document.querySelector('.repro-video-dialog');
+  if (typeof dialog?.showModal !== 'function') return;
+  const player = dialog.querySelector('video');
+
+  document.querySelectorAll('[data-open-repro-video]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      if (!player.getAttribute('src')) {
+        player.poster = player.dataset.poster;
+        player.src = link.href;
+      }
+      player.play().catch(() => {
+        // The native controls remain available if playback requires a second gesture.
+      });
+    });
+  });
+  dialog.addEventListener('close', () => player.pause());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+})();

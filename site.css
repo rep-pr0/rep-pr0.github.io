@@ -358,3 +358,80 @@
   .testimonial-controls button { width: 44px; height: 44px; }
   .testimonial-list figure { border-radius: 12px; }
 }
+
+.hero-signature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.repro-video-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border: 1px solid #636363;
+  border-radius: 999px;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.repro-video-link svg, .repro-video-close svg { width: 18px; height: 18px; flex: none; }
+.repro-video-link:hover { border-color: #fff; background: #222; }
+.repro-video-link:focus-visible, .repro-video-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.about .repro-video-link { margin-top: 16px; }
+.repro-video-dialog {
+  box-sizing: border-box;
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #454545;
+  border-radius: 16px;
+  color: #f5f5f5;
+  background: #111;
+}
+.repro-video-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+body:has(.repro-video-dialog[open]) { overflow: hidden; }
+.repro-video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 14px 9px 20px;
+}
+.repro-video-heading h2 {
+  margin: 0;
+  font-size: clamp(15px, 2.2vw, 23px);
+  letter-spacing: normal;
+}
+.repro-video-heading form { margin: 0; }
+.repro-video-close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.repro-video-close:hover { background: #303030; }
+.repro-video-dialog video {
+  display: block;
+  width: 100%;
+  max-height: 76dvh;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .hero-signature { gap: 7px 12px; }
+  .repro-video-link { font-size: 12px; padding-inline: 9px; }
+  .repro-video-dialog { width: calc(100vw - 20px); border-radius: 12px; }
+  .repro-video-heading { padding-left: 12px; }
+}
