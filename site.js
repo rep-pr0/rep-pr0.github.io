@@ -16,8 +16,55 @@
   topButton?.addEventListener('click',()=>{window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});document.querySelector('.logo')?.focus({preventScroll:true});});
   document.querySelectorAll('.services details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)document.querySelectorAll(`details[name="${el.name}"]`).forEach(other=>{if(other!==el)other.open=false;});}));
   if('IntersectionObserver'in window){
-    const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target;counterObserver.unobserve(el);const goal=Number(el.dataset.count);if(reduced.matches)return;let start;function frame(time){start??=time;const p=Math.min(1,(time-start)/1100);el.textContent=String(Math.round(goal*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}),{threshold:.6});
-    document.querySelectorAll('[data-count]').forEach(el=>counterObserver.observe(el));
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        counterObserver.unobserve(el);
+        const goal = Number(el.dataset.count);
+        let start;
+        function frame(time) {
+          if (reduced.matches) {
+            el.textContent = String(goal);
+            return;
+          }
+          start ??= time;
+          const progress = Math.min(1, (time - start) / 1000);
+          el.textContent = String(Math.round(goal * (1 - (1 - progress) ** 3)));
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      if (!reduced.matches) el.textContent = '0';
+      counterObserver.observe(el);
+    });
   }
   update();
+})();
+
+(() => {
+  const track = document.querySelector('.testimonial-list');
+  const controls = document.querySelector('.testimonial-controls');
+  if (!track || !controls) return;
+  const prev = controls.querySelector('.testimonial-prev');
+  const next = controls.querySelector('.testimonial-next');
+  const items = [...track.children];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function sync() {
+    prev.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  }
+  function move(direction) {
+    const step = items[1].offsetLeft - items[0].offsetLeft;
+    const index = Math.round(track.scrollLeft / step);
+    track.scrollTo({left: (index + direction) * step, behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', sync, {passive: true});
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track);
+  controls.hidden = false;
+  sync();
 })();
