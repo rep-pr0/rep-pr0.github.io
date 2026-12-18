@@ -96,3 +96,33 @@
     if (event.target === dialog) dialog.close();
   });
 })();
+
+(() => {
+  const button = document.querySelector('.mobile-menu-toggle');
+  const nav = document.getElementById('site-navigation');
+  if (!button || !nav) return;
+
+  const header = button.closest('.site-header');
+  const mobile = matchMedia('(max-width: 800px)');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    header.toggleAttribute('data-mobile-nav-open', open);
+  }
+
+  header.setAttribute('data-mobile-nav-ready', '');
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (isOpen() && !nav.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    if (document.querySelector('.repro-video-dialog[open]')) return;
+    setOpen(false);
+    button.focus();
+  });
+  mobile.addEventListener('change', () => setOpen(false));
+})();
