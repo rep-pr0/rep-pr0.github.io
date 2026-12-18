@@ -421,8 +421,7 @@ body:has(.repro-video-dialog[open]) { overflow: hidden; }
 
 .hero-actions { animation-duration: .65s; animation-delay: .35s; }
 .hero-actions .hero-video-button {
-  justify-content: center;
-  gap: 12px;
+  gap: 14px;
   min-height: 64px;
   border-color: #a4a4a4;
 }
@@ -438,18 +437,42 @@ body:has(.repro-video-dialog[open]) { overflow: hidden; }
   .hero-video-button:is(:hover, :focus-visible) { animation-play-state: paused; }
 }
 @media (max-width: 800px) {
+  .site-header {
+    --mobile-menu-top: max(17px, env(safe-area-inset-top));
+    --mobile-menu-right: max(17px, env(safe-area-inset-right));
+  }
   .site-header[data-mobile-nav-ready] .mobile-menu-toggle {
+    position: fixed;
+    top: var(--mobile-menu-top);
+    right: var(--mobile-menu-right);
     display: grid;
     place-items: center;
-    flex: 0 0 44px;
     width: 44px;
     height: 44px;
     padding: 0;
     border: 1px solid #777;
     border-radius: 50%;
-    color: #eee;
+    color: #ddd;
     background: #111d;
     cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .site-header[data-mobile-nav-visible] .mobile-menu-toggle {
+    opacity: .55;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+  .site-header[data-mobile-nav-visible] .mobile-menu-toggle:is(:focus-visible,[aria-expanded="true"]) {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .site-header[data-mobile-nav-visible] .mobile-menu-toggle:hover { opacity: 1; }
   }
   .mobile-menu-toggle svg { width: 20px; height: 20px; }
   .mobile-menu-toggle .mobile-menu-x,
@@ -459,9 +482,9 @@ body:has(.repro-video-dialog[open]) { overflow: hidden; }
   .site-header[data-mobile-nav-open] .desktop-nav {
     display: grid;
     gap: 2px;
-    position: absolute;
-    top: calc(100% - 4px);
-    right: var(--page-edge, 5vw);
+    position: fixed;
+    top: calc(var(--mobile-menu-top) + 52px);
+    right: var(--mobile-menu-right);
     width: min(300px, calc(100vw - 32px));
     padding: 8px;
     border: 1px solid #666;

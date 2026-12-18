@@ -100,7 +100,8 @@
 (() => {
   const button = document.querySelector('.mobile-menu-toggle');
   const nav = document.getElementById('site-navigation');
-  if (!button || !nav) return;
+  const topCta = document.querySelector('.site-header .header-cta');
+  if (!button || !nav || !topCta) return;
 
   const header = button.closest('.site-header');
   const mobile = matchMedia('(max-width: 800px)');
@@ -110,7 +111,27 @@
     header.toggleAttribute('data-mobile-nav-open', open);
   }
 
+  function syncButton() {
+    const visible = mobile.matches && topCta.getBoundingClientRect().bottom <= 0;
+    header.toggleAttribute('data-mobile-nav-visible', visible);
+    if (!visible) {
+      const active = document.activeElement;
+      if (active === button || (mobile.matches && nav.contains(active))) {
+        topCta.focus({preventScroll: true});
+      }
+      setOpen(false);
+    }
+    button.inert = !visible;
+  }
+
   header.setAttribute('data-mobile-nav-ready', '');
+  syncButton();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(syncButton).observe(topCta);
+  } else {
+    addEventListener('scroll', syncButton, {passive: true});
+    addEventListener('resize', syncButton, {passive: true});
+  }
   button.addEventListener('click', () => setOpen(!isOpen()));
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) setOpen(false);
@@ -124,5 +145,5 @@
     setOpen(false);
     button.focus();
   });
-  mobile.addEventListener('change', () => setOpen(false));
+  mobile.addEventListener('change', syncButton);
 })();
