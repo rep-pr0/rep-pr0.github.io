@@ -1,0 +1,6 @@
+.article-contact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px;margin-top:45px;padding:clamp(16px,3vw,26px);border:1px solid #444a42;border-radius:14px;background:#191c18}
+.article-contact h2{margin:0 0 4px;color:#f5f6ef;font-size:clamp(18px,2.4vw,25px);line-height:1.25;letter-spacing:-.03em}
+.article-contact p{margin:0;color:#b9bfb7;font-size:14px}
+.article-contact-link{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 14px;border:1px solid #c7f58c;border-radius:9px;color:#c7f58c;text-decoration:none;font-size:14px;font-weight:690}
+.article-contact-link:hover{background:#263323}
+.article-back{margin-top:16px;color:#b9bfb7;font-size:14px}

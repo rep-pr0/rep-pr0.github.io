@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ в маркетинге — DOT, Codex, Claude Code и агенты | RE-PRO</title>
+<meta name="description" content="Как Александр Репин использует DOT, Codex, Claude Code и скиллы в маркетинге. Разбор рабочего процесса на примере SMM-отчёта и короткий чек-лист для старта.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rep-pro.ru/articles/ii-v-marketinge-multiagentnaya-sistema/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="theme-color" content="#111212">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="RE-PRO">
+<meta property="og:title" content="Как у меня устроена работа с ИИ в маркетинге">
+<meta property="og:description" content="Как Александр Репин использует DOT, Codex, Claude Code и скиллы в маркетинге. Разбор рабочего процесса на примере SMM-отчёта и короткий чек-лист для старта.">
+<meta property="og:url" content="https://rep-pro.ru/articles/ii-v-marketinge-multiagentnaya-sistema/">
+<meta property="og:image" content="https://rep-pro.ru/articles/ii-v-marketinge-multiagentnaya-sistema/ii-orkestrator-marketing.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta property="og:image:alt" content="Схема работы с ИИ: маркетолог ставит задачу, DOT определяет порядок, агенты сверяют данные и готовят текст и файл, итог возвращается на согласование">
+<meta property="article:published_time" content="2026-12-19">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://rep-pro.ru/articles/ii-v-marketinge-multiagentnaya-sistema/"},"headline":"Как у меня устроена работа с ИИ в маркетинге","description":"Как Александр Репин использует DOT, Codex, Claude Code и скиллы в маркетинге. Разбор рабочего процесса на примере SMM-отчёта и короткий чек-лист для старта.","image":["https://rep-pro.ru/articles/ii-v-marketinge-multiagentnaya-sistema/ii-orkestrator-marketing.jpg"],"datePublished":"2026-12-19","inLanguage":"ru","author":{"@type":"Person","name":"Александр Репин","url":"https://rep-pro.ru/"},"publisher":{"@type":"Organization","name":"RE-PRO","url":"https://rep-pro.ru/"},"articleSection":"ИИ в маркетинге"}</script>
+<script>
+  if (location.protocol === 'https:' && ['rep-pr0.github.io', 'rep-pro.ru', 'www.rep-pro.ru'].includes(location.hostname)) {
+    window.ym = window.ym || function () {
+      (window.ym.a = window.ym.a || []).push(arguments);
+    };
+    window.ym.l = Date.now();
+
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=102156431';
+    document.head.appendChild(tag);
+
+    window.ym(102156431, 'init', {
+      accurateTrackBounce: true,
+      clickmap: true,
+      trackLinks: true
+    });
+  }
+</script>
+<style>
+@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--base:#111212;--surface:#191b19;--border:#383c37;--white:#f5f6ef;--muted:#b9bfb7;--green:#c7f58c;--measure:720px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--base);color:var(--white);font:16px/1.65 Montserrat,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--green);outline-offset:5px;border-radius:3px}
+.skip{position:absolute;top:8px;left:8px;transform:translateY(-200%);background:var(--white);color:var(--base);padding:10px 15px;z-index:2}
+.skip:focus{transform:none}
+.shell{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:20px;border-bottom:1px solid var(--border)}
+.brand{font-size:23px;font-weight:840;letter-spacing:-.07em;text-decoration:none}
+.home-link{color:var(--muted);font-size:13px;font-weight:620}
+.article-head{padding-top:clamp(28px,6vw,78px)}
+.article-head h1{max-width:1000px;margin:0;font-size:clamp(32px,6.2vw,77px);line-height:1.04;font-weight:785;letter-spacing:-.059em;overflow-wrap:break-word}
+.lede{max-width:720px;color:var(--muted);margin:23px 0 0;font-size:clamp(16px,2.1vw,22px);line-height:1.55}
+.byline{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;align-items:center;margin-top:24px;font-size:13px;color:var(--muted)}
+.byline a{color:var(--white);font-weight:670}
+.cover{margin:clamp(26px,4vw,47px) 0}
+.cover img{display:block;width:100%;height:auto;border-radius:17px}
+figcaption{color:var(--muted);font-size:13px;line-height:1.5;margin-top:12px}
+.article-body{max-width:var(--measure);margin:0 auto}
+.contents{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-block:16px 19px;margin-bottom:45px}
+.contents strong{font-size:13px;color:var(--muted)}
+.contents ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:8px 0 0;font-size:14px;font-weight:600}
+.contents a:hover,.prose a:hover,.home-link:hover{color:var(--green)}
+.prose{font-size:clamp(15px,1.7vw,18px);line-height:1.72}
+.prose section+section{margin-top:clamp(40px,7vw,70px)}
+.prose h2{margin:0 0 17px;font-size:clamp(25px,4vw,39px);line-height:1.13;letter-spacing:-.042em}
+.prose h3{margin:25px 0 7px;font-size:clamp(18px,2.5vw,24px);line-height:1.25;letter-spacing:-.025em}
+.prose p{margin:0 0 15px}
+.prose ol{padding-left:1.3em}
+.prose li+li{margin-top:8px}
+.flow{margin:26px 0}
+.flow ol{padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none}
+.flow li{position:relative;margin:0;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;line-height:1.45}
+.flow li+li{margin-top:0}
+.flow li strong{display:block;color:var(--white);font-size:15px;line-height:1.25;margin-bottom:8px}
+.flow li:last-child{border-color:var(--green)}
+.figure-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:22px 0 14px;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.figure-data>div{padding:14px 20px;background:var(--surface)}
+.figure-data>div+div{border-left:1px solid var(--border)}
+.figure-data dt{font-size:14px;color:var(--muted)}
+.figure-data dd{margin:0;font-size:36px;font-weight:760;letter-spacing:-.04em;color:var(--green)}
+.source{color:var(--muted);font-size:14px;line-height:1.55}
+.footer{margin-top:60px;border-top:1px solid var(--border);padding-block:20px 36px;color:var(--muted);font-size:13px}
+@media(max-width:620px){
+ .shell{width:calc(100% - 36px)}
+ .topbar{padding-block:13px}
+ .article-head h1{font-size:clamp(30px,8.5vw,48px)}
+ .cover img{border-radius:12px}
+ .flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figure-data>div{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="/assets/article-contact.css">
+</head>
+<body>
+<a href="#article" class="skip">К статье</a>
+<header class="topbar shell">
+  <a class="brand" href="/" aria-label="RE-PRO, главная">RE-PRO</a>
+  <a class="home-link" href="/articles/">Все статьи</a>
+</header>
+<main id="article" class="shell">
+<article>
+  <header class="article-head">
+    <h1>Как у меня устроена работа с ИИ в маркетинге</h1>
+    <p class="lede">От вопроса в обычном чате до отчёта, который нужно собрать, проверить и передать команде. Рассказываю, где у меня в этом процессе DOT, зачем нужны скиллы и когда я делю задачу между агентами.</p>
+    <div class="byline"><a href="/">Александр Репин</a><span>Продуктовый маркетолог</span><time datetime="2026-12-19">19 декабря 2026</time></div>
+  </header>
+  <figure class="cover">
+    <img src="ii-orkestrator-marketing.jpg" width="1440" height="810" fetchpriority="high" decoding="async" alt="Схема работы с ИИ: маркетолог ставит задачу, DOT определяет порядок, агенты сверяют данные и готовят текст и файл, итог возвращается на согласование">
+    <figcaption>Пример рабочего маршрута для отчёта. У каждого этапа есть свой результат, который можно проверить.</figcaption>
+  </figure>
+  <div class="article-body">
+  <nav class="contents" aria-label="Оглавление">
+    <strong>В статье</strong>
+    <ul><li><a href="#tools">Чат, Codex и Claude Code</a></li><li><a href="#dot">DOT, скиллы и агенты</a></li><li><a href="#example">Пример из маркетинга</a></li><li><a href="#start">Чек-лист</a></li></ul>
+  </nav>
+  <div class="prose">
+    <section id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Где хватает чата, а где нужен рабочий агент</h2>
+      <p>Если я хочу придумать заход для ролика или разобрать формулировку предложения, открываю обычный чат. Можно приложить бриф, быстро перебрать варианты и выбрать один. Когда нужно открыть папку проекта, сравнить два выпуска отчёта, поправить HTML и проверить страницу, я перехожу в среду с доступом к рабочим файлам.</p>
+      <p><strong>Codex и Claude Code</strong> подходят для работы с проектами, файлами и кодом. В Codex я, например, могу собрать страницу отчёта и проверить, как она открывается в браузере. В Claude Code можно поставить похожую задачу в терминале и проверить результат командами проекта. Выбор зависит от того, где лежат материалы, какие инструменты подключены и где мне удобнее принять работу.</p>
+      <p class="source"><a href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview">Возможности ChatGPT</a> · <a href="https://learn.chatgpt.com/docs/customization/overview">Настройки рабочих процессов Codex</a> · <a href="https://code.claude.com/docs/en/how-claude-code-works">Как работает Claude Code</a></p>
+    </section>
+    <section id="dot" aria-labelledby="dot-title">
+      <h2 id="dot-title">Что у меня делает DOT</h2>
+      <p>DOT — мой оркестратор. Так я называю точку входа, где собирается задача и решается, как её вести дальше. Я задаю цель и ограничения. DOT помогает собрать контекст, разложить работу на этапы и понять, что должно вернуться от каждого исполнителя. В зависимости от задачи я передаю этап в рабочую среду с нужными файлами или собираю результат в том же сеансе.</p>
+      <h3>Скилл сохраняет порядок работы</h3>
+      <p>Скилл — переиспользуемая инструкция. В ней есть входные данные, порядок действий и признаки готового результата. Например, для ежемесячного отчёта это таблица за два периода, предыдущий выпуск, правила сверки цифр и проверка готовой страницы. Если отчёт повторяется, методику не приходится объяснять заново.</p>
+      <h3>Агенты берут отдельные этапы</h3>
+      <p>Если задачу можно разложить, один агент сверяет исходные данные, второй проверяет формулировки, третий тестирует страницу. Параллельно идут независимые проверки. Редактор получает цифры после сверки, а сборка получает текст после согласования. Когда работа укладывается в один понятный этап, достаточно одного агента. Так я использую мультиагентную систему для задач, где есть смысл разделить роли.</p>
+      <p class="source"><a href="https://learn.chatgpt.com/docs/build-skills">Скиллы в ChatGPT и Codex</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Субагенты в Codex</a> · <a href="https://code.claude.com/docs/en/features-overview">Скиллы и субагенты в Claude Code</a></p>
+    </section>
+    <section id="example" aria-labelledby="example-title">
+      <h2 id="example-title">Пример для отдела маркетинга</h2>
+      <p>Возьмём задачу, которая у меня действительно повторяется: собрать ежемесячный отчёт по соцсетям и предложить, что делать дальше. На входе — данные текущего и прошлого месяца, предыдущий отчёт и мои замечания по проекту. На выходе — проверенные показатели, короткий вывод и готовая страница для просмотра.</p>
+      <ol>
+        <li><strong>Разложить задачу.</strong> Сначала определить, какие показатели сравнивать, где лежат исходники и что мне нужно согласовать.</li>
+        <li><strong>Сверить данные.</strong> Сопоставить строки по площадкам и периодам. Отдельно отметить пропуски и зафиксированные нули. Расхождения вынести в список на проверку.</li>
+        <li><strong>Объяснить изменения.</strong> Выбрать ключевые наблюдения и предложить проверяемое действие. Например, если переходов стало меньше, посмотреть, с каких форматов они падали. Причину указывать только там, где её можно обосновать.</li>
+        <li><strong>Собрать и проверить.</strong> Перенести утверждённые цифры и комментарий в HTML, открыть страницу на компьютере и телефоне, проверить графики и переключение периодов.</li>
+      </ol>
+      <p>Я получаю страницу, список мест, где остались вопросы, и предложения на следующий месяц. Дальше сам выбираю приоритеты и подтверждаю, что можно публиковать. Это и есть практический смысл оркестрации для меня: в конце видно, кто что проверил и какое решение можно принять.</p>
+    </section>
+    <section id="start" aria-labelledby="start-title">
+      <h2 id="start-title">Короткий чек-лист для своего процесса</h2>
+      <ol>
+        <li><strong>Возьмите одну повторяемую задачу.</strong> Например, отчёт, разбор конкурентов или подготовку серии публикаций.</li>
+        <li><strong>Соберите исходники в одном месте.</strong> Дайте пример хорошего результата и укажите, какие материалы можно использовать.</li>
+        <li><strong>Запишите порядок работы как скилл.</strong> Что взять на входе, что проверить и в каком виде вернуть результат.</li>
+        <li><strong>Разделите работу там, где это помогает.</strong> Начните с одного агента. Добавьте отдельную роль для проверки, если ручная сверка занимает время или в работе регулярно появляются ошибки.</li>
+        <li><strong>Проведите один запуск от начала до конца.</strong> Посмотрите, где пришлось вмешаться. Правки, которые понадобятся и в следующий раз, добавьте в инструкцию.</li>
+      </ol>
+    </section>
+  </div>
+<aside class="article-contact" aria-labelledby="article-contact-title">
+  <div><h2 id="article-contact-title">Есть вопрос по статье?</h2><p>Напишите мне в Telegram. Можно сразу описать свою задачу.</p></div>
+  <a class="article-contact-link" href="https://t.me/repin_proo" target="_blank" rel="noopener noreferrer">Связаться в Telegram <span aria-hidden="true">↗</span></a>
+</aside>
+<p class="article-back"><a href="/articles/">Все статьи</a></p>
+  </div>
+</article>
+</main>
+<footer class="footer shell">Александр Репин · <a href="/">RE-PRO</a></footer>
+</body>
+</html>
