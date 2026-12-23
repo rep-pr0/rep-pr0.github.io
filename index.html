@@ -15,25 +15,8 @@
 <link rel="preload" href="assets/fonts/Montserrat-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261218-scroll-menu"><link rel="stylesheet" href="team-scene.css">
 
-<script>
-  if (location.protocol === 'https:' && ['rep-pr0.github.io', 'rep-pro.ru', 'www.rep-pro.ru'].includes(location.hostname)) {
-    window.ym = window.ym || function () {
-      (window.ym.a = window.ym.a || []).push(arguments);
-    };
-    window.ym.l = Date.now();
-
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=102156431';
-    document.head.appendChild(tag);
-
-    window.ym(102156431, 'init', {
-      accurateTrackBounce: true,
-      clickmap: true,
-      trackLinks: true
-    });
-  }
-</script>
+<link rel="stylesheet" href="/assets/privacy-consent.css">
+<script src="/assets/privacy-consent.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -133,7 +116,7 @@
 <section class="questions wrap" aria-labelledby="questions-title"><h2 id="questions-title">Перед тем<br>как начать.</h2><div class="services"><details name="questions"><summary>С кем вы работаете? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Работаю с компаниями и экспертами. Среди моих проектов были онлайн-школы, интернет-магазины, бизнесы в сфере услуг, личные бренды и сложные B2B-продукты.</p></div></details><details name="questions"><summary>Вы действительно замените весь отдел? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Я совмещаю несколько ролей и сам выполняю большой объём работы. Это снижает потребность собирать отдельных исполнителей под каждую задачу. Но состав работы и необходимый ресурс зависят от проекта — договариваемся о них до старта.</p></div></details><details name="questions"><summary>Что потребуется от меня как от собственника? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Контекст бизнеса, доступ к нужной информации и решения там, где без вас не обойтись. На старте согласуем приоритеты, порядок общения и границы самостоятельности. Ежедневно ставить мне каждую мелкую задачу не нужно.</p></div></details><details name="questions"><summary>Можно начать с одной задачи? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Да. Например, можно начать со стратегии и плана запуска. Я разберусь в продукте и соберу приоритеты, каналы и последовательность действий для вашей команды.</p></div></details><details name="questions"><summary>Где посмотреть кейсы? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Раздел готовлю к публикации. Пока можно написать мне: обсудим вашу задачу и релевантный опыт, а также то, какие материалы я могу показать. <a href="cases/">Перейти в раздел кейсов</a>.</p></div></details></div></section>
 <section class="contact wrap" id="contact" aria-labelledby="contact-title"><span class="ghost" aria-hidden="true">ДАВАЙТЕ ОБСУДИМ</span><h2 id="contact-title">Что у вас<br>с маркетингом?</h2><div class="contact-bottom"><p>Расскажите о продукте и о том, что сейчас приходится держать на себе. Обсудим, какую часть работы я могу забрать и с чего стоит начать.</p><a class="button button-light" href="https://t.me/repin_proo" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section>
 </main>
-<footer class="wrap"><a class="logo" href="#main">RE-PRO</a><span>© 2026 Александр Репин</span></footer>
+<footer class="wrap"><a class="logo" href="#main">RE-PRO</a><span>© 2026 Александр Репин</span><span class="repro-privacy-links"><a href="/privacy/">Политика обработки персональных данных</a><button type="button" class="repro-privacy-settings" data-repro-privacy-settings aria-controls="repro-privacy-banner" aria-expanded="false" hidden>Настройки аналитики</button></span></footer>
 <button class="to-top" type="button" aria-label="Наверх" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
 
 
@@ -146,4 +129,16 @@
 </dialog>
 
 <script src="site.js?v=20261218-scroll-menu"></script><script src="team-scene.js"></script>
+
+<aside id="repro-privacy-banner" class="repro-privacy-banner" aria-labelledby="repro-privacy-title" aria-describedby="repro-privacy-intro" hidden>
+  <h2 id="repro-privacy-title" tabindex="-1">Настройки аналитики</h2>
+  <p id="repro-privacy-intro">Мой сайт использует <a href="/privacy/#analytics">куки</a> для статистики</p>
+  <p class="repro-privacy-summary" data-repro-privacy-settings-only hidden>«ОК» разрешает аналитику. Нажмите «Без аналитики», чтобы отказаться или отозвать согласие. Вы по-прежнему сможете пользоваться сайтом.</p>
+  <div class="repro-privacy-actions">
+    <button type="button" data-repro-privacy-choice="deny" data-repro-privacy-settings-only hidden>Без аналитики</button>
+    <button type="button" data-repro-privacy-choice="allow">ОК</button>
+  </div>
+  <p role="status"></p>
+</aside>
+<div class="repro-privacy-space" id="repro-privacy-space" aria-hidden="true" hidden></div>
 </body></html>
