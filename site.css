@@ -175,6 +175,34 @@
   border-radius: 16px;
 }
 .proof-card:nth-child(-n+3) { background: var(--proof-panel); }
+/* Decorative echoes of the existing results, excluded from accessibility and interaction. */
+.proof-card { isolation: isolate; }
+.proof-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  color: var(--proof-ink);
+  opacity: .055;
+}
+.proof-watermark > span {
+  position: absolute;
+  top: -.17em;
+  right: -.045em;
+  white-space: nowrap;
+  font: 950 clamp(88px, 11vw, 178px)/1 var(--display);
+  letter-spacing: -.085em;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 740px) {
+  .proof-watermark { opacity: .04; }
+  .proof-watermark > span { font-size: clamp(62px, 18.5vw, 110px); }
+  .proof-card:nth-child(3n+1) .proof-watermark > span { font-size: clamp(94px, 30vw, 150px); }
+}
+
 .proof-card dt, .proof-card dd { margin: 0; }
 .proof-card strong {
   display: block;
